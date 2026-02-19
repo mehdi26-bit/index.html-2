@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Boots Football | Elite Customization</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@900&family=Poppins:wght@300;400;600&display=swap');
+        
+        :root {
+            --brand-gold: #c5a059; /* Couleur extraite du logo pour les détails */
+            --brand-dark: #0f0f0f;
+        }
+
+        body { font-family: 'Poppins', sans-serif; background-color: #fcfcfc; }
+        .heading-font { font-family: 'Montserrat', sans-serif; }
+        
+        .logo-container {
+            width: 60px;
+            height: 60px;
+            background-image: url('https://i.ibb.co/LhYf7w8/logo.png'); /* Remplace par ton lien d'image direct si besoin */
+            background-size: cover;
+            border-radius: 50%;
+            border: 2px solid var(--brand-gold);
+        }
+
+        .product-card {
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border-color: var(--brand-gold);
+        }
+
+        .btn-gradient {
+            background: linear-gradient(135deg, #000 0%, #333 100%);
+            transition: all 0.3s ease;
+        }
+
+        .btn-gradient:hover {
+            background: var(--brand-gold);
+            color: black;
+        }
+
+        /* Animation Panier */
+        #cart-count { transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .bump { transform: scale(1.4); }
+    </style>
+</head>
+<body>
+
+    <nav class="bg-black text-white sticky top-0 z-50 py-3 shadow-2xl">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <div class="flex items-center space-x-4">
+                <div class="flex items-center justify-center">
+                    <img src="https://i.ibb.co/LhYf7w8/logo.png" alt="Logo" class="w-12 h-12 rounded-full border-2 border-[#c5a059] object-cover">
+                </div>
+                <div class="hidden sm:block">
+                    <h1 class="heading-font text-lg tracking-tighter leading-none">CUSTOM BOOTS</h1>
+                    <span class="text-[10px] text-[#c5a059] font-bold uppercase tracking-[0.2em]">Football Edition</span>
+                </div>
+            </div>
+
+            <div class="hidden md:flex space-x-10 text-[11px] font-bold uppercase tracking-widest">
+                <a href="#" class="text-[#c5a059] border-b border-[#c5a059]">Collection</a>
+                <a href="#" class="hover:text-[#c5a059] transition">Phantom Series</a>
+                <a href="#" class="hover:text-[#c5a059] transition">Predator Lab</a>
+                <a href="#" class="hover:text-[#c5a059] transition">Configurateur</a>
+            </div>
+
+            <div class="flex items-center space-x-6">
+                <div class="relative cursor-pointer" onclick="toggleCart()">
+                    <i class="fas fa-shopping-bag text-xl"></i>
+                    <span id="cart-count" class="absolute -top-2 -right-2 bg-[#c5a059] text-black text-[10px] w-5 h-5 flex items-center justify-center rounded-full font-bold">0</span>
+                </div>
+                <i class="fas fa-bars md:hidden text-xl cursor-pointer"></i>
+            </div>
+        </div>
+    </nav>
+
+    <header class="relative h-[500px] flex items-center justify-center bg-black overflow-hidden">
+        <div class="absolute inset-0 opacity-50 bg-[url('https://images.unsplash.com/photo-1551952237-954a0e68786c?q=80&w=2070')] bg-cover bg-center"></div>
+        <div class="relative z-10 text-center px-4">
+            <h2 class="heading-font text-white text-5xl md:text-7xl uppercase italic tracking-tighter mb-4">
+                Crée ta <span class="text-[#c5a059]">Légende</span>
+            </h2>
+            <p class="text-gray-300 text-sm md:text-lg mb-8 max-w-2xl mx-auto uppercase tracking-widest font-light">
+                Performance pro. Design personnel. Précision absolue.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button class="btn-gradient text-white px-10 py-4 font-bold rounded-sm uppercase text-xs tracking-widest">Découvrir la gamme</button>
+                <button class="border border-white text-white px-10 py-4 font-bold rounded-sm uppercase text-xs tracking-widest hover:bg-white hover:text-black transition">Personnaliser une paire</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 py-20">
+        <div class="flex items-center justify-between mb-16">
+            <h3 class="heading-font text-3xl uppercase italic tracking-tighter">Nouveautés <span class="text-[#c5a059]">Terrain Sec</span></h3>
+            <div class="hidden sm:block h-[2px] flex-1 mx-10 bg-gray-200"></div>
+            <p class="text-[10px] font-bold uppercase tracking-widest text-gray-400">Total 48 Articles</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            
+            <div class="product-card bg-white p-5 rounded-xl">
+                <div class="relative aspect-square mb-6 bg-gray-100 rounded-lg flex items-center justify-center overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600" alt="Phantom" class="w-4/5 object-contain mix-blend-multiply transform hover:scale-110 transition duration-500">
+                    <div class="absolute top-3 right-3 bg-black text-white text-[9px] font-bold px-3 py-1 rounded-full uppercase italic tracking-widest">Série Phantom</div>
+                </div>
+                <h4 class="font-bold text-lg leading-tight uppercase mb-1">Phantom GX Custom</h4>
+                <p class="text-xs text-gray-400 font-bold mb-4 uppercase tracking-tighter italic">Contrôle / Grip Knit / Dynamic Fit</p>
+                <div class="flex justify-between items-center">
+                    <span class="text-xl font-bold">249,00 €</span>
+                    <button onclick="addToCart()" class="bg-black text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-[#c5a059] hover:text-black transition shadow-lg">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="product-card bg-white p-5 rounded-xl border-t-2 border-[#c5a059]">
+                <div class="relative aspect-square mb-6 bg-gray-100 rounded-lg flex items-center justify-center overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1511886929837-354d827aae26?w=600" alt="Predator" class="w-4/5 object-contain mix-blend-multiply transform hover:scale-110 transition duration-500">
+                    <div class="absolute top-3 left-3 bg-[#c5a059] text-black text-[9px] font-bold px-3 py-1 rounded-full uppercase italic tracking-widest">Predator Edge</div>
+                </div>
+                <h4 class="font-bold text-lg leading-tight uppercase mb-1">Predator Gold Edition</h4>
+                <p class="text-xs text-gray-400 font-bold mb-4 uppercase tracking-tighter italic">Puissance / Zones HybridTouch</p>
+                <div class="flex justify-between items-center">
+                    <span class="text-xl font-bold">275,00 €</span>
+                    <button onclick="addToCart()" class="bg-black text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-[#c5a059] hover:text-black transition shadow-lg">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="product-card bg-white p-5 rounded-xl">
+                <div class="relative aspect-square mb-6 bg-gray-100 rounded-lg flex items-center justify-center overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=600" alt="Mercurial" class="w-4/5 object-contain mix-blend-multiply transform hover:scale-110 transition duration-500">
+                </div>
+                <h4 class="font-bold text-lg leading-tight uppercase mb-1">Vapor Speed Elite</h4>
+                <p class="text-xs text-gray-400 font-bold mb-4 uppercase tracking-tighter italic">Vitesse / Unité Zoom Air</p>
+                <div class="flex justify-between items-center">
+                    <span class="text-xl font-bold">220,00 €</span>
+                    <button onclick="addToCart()" class="bg-black text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-[#c5a059] hover:text-black transition shadow-lg">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="product-card bg-white p-5 rounded-xl">
+                <div class="relative aspect-square mb-6 bg-gray-100 rounded-lg flex items-center justify-center overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1434682881908-b43d0467b798?w=600" alt="Tiempo" class="w-4/5 object-contain mix-blend-multiply transform hover:scale-110 transition duration-500">
+                    <div class="absolute bottom-3 left-3 bg-red-600 text-white text-[9px] font-bold px-3 py-1 rounded-full uppercase italic tracking-widest">Limited</div>
+                </div>
+                <h4 class="font-bold text-lg leading-tight uppercase mb-1">Classic Legend 10</h4>
+                <p class="text-xs text-gray-400 font-bold mb-4 uppercase tracking-tighter italic">Toucher / Cuir FlyTouch Pro</p>
+                <div class="flex justify-between items-center">
+                    <span class="text-xl font-bold text-red-600">199,00 €</span>
+                    <button onclick="addToCart()" class="bg-black text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-[#c5a059] hover:text-black transition shadow-lg">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="bg-[#0a0a0a] text-white py-16 border-t border-[#c5a059]">
+        <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-12 text-center md:text-left">
+            <div>
+                <img src="https://i.ibb.co/LhYf7w8/logo.png" alt="Logo" class="w-20 h-20 mx-auto md:mx-0 rounded-full border border-[#c5a059] mb-4 grayscale hover:grayscale-0 transition duration-500">
+                <h5 class="heading-font text-xl uppercase tracking-widest">Custom Boots <span class="text-[#c5a059]">Football</span></h5>
+                <p class="text-gray-500 text-xs mt-4 leading-relaxed">Le leader mondial de la chaussure de football personnalisée. Porté par les pros, conçu par vous.</p>
+            </div>
+            <div class="flex flex-col space-y-4">
+                <h6 class="font-bold uppercase text-[10px] tracking-widest text-[#c5a059]">Assistance</h6>
+                <a href="#" class="text-xs text-gray-400 hover:text-white transition">Guide des tailles</a>
+                <a href="#" class="text-xs text-gray-400 hover:text-white transition">Entretien des crampons</a>
+                <a href="#" class="text-xs text-gray-400 hover:text-white transition">Livraison & Retours</a>
+            </div>
+            <div class="flex flex-col space-y-4">
+                <h6 class="font-bold uppercase text-[10px] tracking-widest text-[#c5a059]">Newsletter</h6>
+                <p class="text-xs text-gray-400">Accès prioritaire aux nouvelles séries Phantom.</p>
+                <div class="flex">
+                    <input type="text" placeholder="Email" class="bg-white/10 border-none text-white px-4 py-2 w-full text-xs focus:ring-1 focus:ring-[#c5a059] outline-none">
+                    <button class="bg-[#c5a059] text-black font-bold px-4 py-2 text-xs uppercase hover:bg-white transition">OK</button>
+                </div>
+            </div>
+        </div>
+        <div class="text-center mt-16 pt-8 border-t border-white/5">
+            <p class="text-[9px] text-gray-600 uppercase tracking-widest">&copy; 2026 Custom Boots Football. Crafted for Champions.</p>
+        </div>
+    </footer>
+
+    <script>
+        let itemsCount = 0;
+        function addToCart() {
+            itemsCount++;
+            const counter = document.getElementById('cart-count');
+            counter.innerText = itemsCount;
+            
+            // Effet visuel sur le badge
+            counter.classList.add('bump');
+            setTimeout(() => counter.classList.remove('bump'), 200);
+        }
+    </script>
+</body>
+</html>
